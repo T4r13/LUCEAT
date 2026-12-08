@@ -3,12 +3,13 @@ import type { Locale } from './config';
 // The two locale trees use genuinely different path segments (produits vs
 // products, a-propos vs about), not just a locale prefix — Astro's built-in
 // i18n helpers can't derive that mapping, so it's kept explicit here.
-type RouteKey = 'home' | 'products' | 'about' | 'contact';
+type RouteKey = 'home' | 'products' | 'about' | 'partners' | 'contact';
 
 const staticRoutes: Record<RouteKey, Record<Locale, string>> = {
   home: { fr: '/', en: '/en/' },
   products: { fr: '/produits/', en: '/en/products/' },
   about: { fr: '/a-propos/', en: '/en/about/' },
+  partners: { fr: '/partenaires/', en: '/en/partners/' },
   contact: { fr: '/contact/', en: '/en/contact/' },
 };
 

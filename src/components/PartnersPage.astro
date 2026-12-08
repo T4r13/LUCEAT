@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OptimizedImage from './ui/OptimizedImage.astro';
+import EyebrowLabel from './ui/EyebrowLabel.astro';
+import Button from './ui/Button.astro';
+import BotanicalLineArt from './decorations/BotanicalLineArt.astro';
+import { partners } from '../data/partners';
+import type { Locale } from '../i18n/config';
+import { path } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const copy = t.partnersPage;
+---
+
+<BaseLayout title={copy.title} description={copy.description}>
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="partners-heading">
+    <div class="max-w-3xl">
+      <EyebrowLabel class="mb-3">{copy.eyebrow}</EyebrowLabel>
+      <h1 id="partners-heading" class="type-page-title text-brand-navy">{copy.heading}</h1>
+      <p class="type-subtitle mt-6">{copy.intro}</p>
+    </div>
+
+    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {partners.map((partner) => (
+        <li id={partner.id} class="scroll-mt-28" data-reveal>
+          <article class="flex h-full flex-col rounded-xl border border-border-subtle bg-white p-6 text-center shadow-sm transition-shadow duration-200 hover:shadow-lift">
+            <div class="flex h-36 items-center justify-center border-b border-border-subtle pb-6">
+              <OptimizedImage src={partner.logo} alt="" width={360} class="max-h-full max-w-full object-contain" />
+            </div>
+            <h2 class="type-card-title mt-6">{partner.name}</h2>
+            {partner.officialUrl && (
+              <div class="mt-auto pt-5">
+                <a
+                  href={partner.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="type-button inline-flex min-h-11 w-full items-center justify-center rounded-sm border border-brand-blue-bg bg-white px-4 py-3 text-brand-navy transition-colors duration-200 hover:bg-[#eaf7fb]"
+                >
+                  {copy.visitWebsite}
+                  <span class="sr-only"> — {partner.name} ({copy.newTab})</span>
+                </a>
+              </div>
+            )}
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <section class="relative isolate mt-16 overflow-hidden rounded-lg border border-border-subtle bg-surface-soft-blue px-6 py-10 sm:p-10" aria-labelledby="partner-contact-heading" data-reveal>
+      <BotanicalLineArt variant="leaves" class="pointer-events-none absolute -bottom-24 -right-12 -z-10 h-80 w-80 opacity-[0.15]" />
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <h2 id="partner-contact-heading" class="type-section-title">{copy.contactHeading}</h2>
+          <p class="type-body mt-4">{copy.contactIntro}</p>
+        </div>
+        <Button href={path('contact', locale)} class="shrink-0 self-start lg:self-center">{t.buttons.contactUs}</Button>
+      </div>
+    </section>
+  </section>
+</BaseLayout>
