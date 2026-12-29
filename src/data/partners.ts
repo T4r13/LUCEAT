@@ -66,4 +66,16 @@ export const partners: Partner[] = [
     // The company's site currently serves HTTP only; HTTPS resets the connection.
     officialUrl: 'http://okba-medicaments.tn/fr/accueil',
   },
+  {
+    id: 'salma-parapharm',
+    name: 'Salma Parapharm',
+    logo: '/images/nos%20partenaires/p10.png',
+    officialUrl: 'https://www.salmapara.tn/',
+  },
+  {
+    id: 'cogepa',
+    name: 'Cogepa',
+    logo: '/images/nos%20partenaires/p11.png',
+    officialUrl: 'https://cogepa.tn/',
+  },
 ];
